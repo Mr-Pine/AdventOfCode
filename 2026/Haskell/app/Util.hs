@@ -20,7 +20,7 @@ import Data.Map (Map, (!))
 import qualified Data.Map as Map
 import Data.Maybe (mapMaybe)
 import qualified Data.Set as Set
-import Data.Text (Text, unpack)
+import Data.Text (Text, unpack, isInfixOf, pack)
 import Data.Tree (Tree (Node), foldTree)
 import Data.Tuple.HT (mapFst, mapSnd)
 import Data.Void (Void)
@@ -28,7 +28,6 @@ import Debug.Pretty.Simple (pTrace, pTraceWith)
 import Debug.Trace (trace)
 import GHC.Generics (Generic)
 import GHC.RTS.Flags (RTSFlags (debugFlags))
-import GHC.SysTools (isContainedIn)
 import GHC.Utils.Misc (nTimes)
 import System.Directory (doesFileExist)
 import Text.HTML.Parser (Token (ContentText, TagClose, TagOpen), parseTokens)
@@ -76,7 +75,7 @@ getAndSaveExample aocOpts day filePath = do
     putStrLn ("Got example for Day " ++ show day)
     return text
 
-containsExample (ContentText t) = "example" `isContainedIn` unpack t
+containsExample (ContentText t) = pack "example" `isInfixOf` t
 containsExample _ = False
 
 findCodeBlock = takeWhile (not . isPreTag) . drop 1 . dropWhile (not . isPreTag)

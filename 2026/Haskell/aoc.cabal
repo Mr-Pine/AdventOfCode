@@ -29,6 +29,8 @@ executable aoc
     other-modules: Util
                     , Day1.DustyShed
                     , Day2.FulminatingFarmland
+                    , Day3.FoggyForest
+                    , Day4.PerilousPier
 
 
     -- LANGUAGE extensions used by modules in this package.
@@ -37,12 +39,12 @@ executable aoc
                     , RecordWildCards
                     , PartialTypeSignatures
 
-    build-depends:    base >=4.18.3.0
+    build-depends:    base >=4.22.0
                     , megaparsec
                     , text
                     , pretty-simple
                     , MissingH
-                    , advent-of-code-api >=0.2.11.0
+                    , advent-of-code-api >=0.2.13.0
                     , directory
                     , containers
                     , array
