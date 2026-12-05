@@ -11,14 +11,30 @@ import Data.List (tails, sort, nub)
 import Text.Megaparsec.Char.Lexer (decimal)
 import Data.Char (intToDigit)
 import Numeric (showIntAtBase)
+import Data.Set (Set, union, fromList, singleton)
+import qualified Data.Set as Set
 
 solveDay5 input _ = do
   putStrLn "Day 5 - Rhythmic Factory:"
   actions <- parseOrError actionsParser input
   print actions
   print $ part1 actions
+  print $ part2 actions
 
 part1 = sum . nub . sort . map runPresses . (flip concatMap (tails [1..3])) . mapM . const
+
+part2 actions = sum $ findNumbers (singleton 0) mempty
+  where
+    actions' = map execute actions
+    nextNumbers = filter (<=9999) . flip map actions' . flip ($)
+
+    findNumbers :: Set Int -> Set Int -> Set Int
+    findNumbers todo seen
+      | Set.null todo = seen
+      | otherwise =
+          let (curr, remaining) = Set.deleteFindMin todo
+              newNumbers = Set.filter (`Set.notMember` seen) . fromList $ nextNumbers curr
+           in findNumbers (remaining `union` newNumbers) (Set.insert curr seen)
 
 runPresses = foldl (flip execute) 0
 
