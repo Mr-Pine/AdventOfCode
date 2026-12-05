@@ -9,6 +9,7 @@ import Day1.DustyShed (solveDay1)
 import Day2.FulminatingFarmland (solveDay2)
 import Day3.FoggyForest (solveDay3)
 import Day4.PerilousPier (solveDay4)
+import Day5.RhythmicFactory (solveDay5)
 
 main = do
     argStrings <- getArgs
@@ -37,7 +38,7 @@ daysOrAll [] = [1 ..]
 daysOrAll x = x
 
 days :: [String -> Bool -> IO ()]
-days = [solveDay1, solveDay2, solveDay3, solveDay4]
+days = [solveDay1, solveDay2, solveDay3, solveDay4, solveDay5]
 
 empty :: Bool -> IO ()
 empty _ = do
