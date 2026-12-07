@@ -32,6 +32,7 @@ executable aoc
                     , Day3.FoggyForest
                     , Day4.PerilousPier
                     , Day5.RhythmicFactory
+                    , Day6.ObscureAirfield
 
 
     -- LANGUAGE extensions used by modules in this package.
